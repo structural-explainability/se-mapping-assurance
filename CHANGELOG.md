@@ -9,6 +9,11 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+### Changed
+
+- Updated supporting files with `uvx pup-up@latest`.
+- Updated `SE_MANIFEST.toml` version.
+
 ---
 
 ## [0.1.0] - 2026-09-29
@@ -67,34 +72,44 @@ Follow these steps exactly when creating a new release.
 
 Do not manually edit the generated `src/se_mapping_assurance/_version.py`.
 
-### Task 2. Prepare and Validate
+### Task 2. Set up and Validate
 
-Run from the repository root in PowerShell.
+Recommended on Windows. Keep tools updated and check Markdown (requires extra tooling).
 
-```powershell
-# Synchronize the release environment.
-uv sync
-
-# Run repository checks.
-.\sit.ps1
-
-# Update GitHub Actions and pin all action references to immutable SHAs
-uvx gha-tools autoupdate --pin=all --write .github/workflows
-
-# Update hooks
-uvx prek update
-git add -A
-uvx prek run --all-files
-
-# Audit the resulting GitHub configuration for security findings
-uvx zizmor@latest .github/
-
-# Validate citation metadata
-uvx cffconvert --validate
-
-# Format markdown
+```shell
+git update-git-for-windows
+uv self update
+uvx pup-clean@latest
+uvx pup-clean@latest --delete
 npx markdownlint-cli2 --fix
 
+# check complexity; no output is good
+uvx radon cc src/se_explore_jigsaw -s -a -n C
+uvx radon cc src/se_explore_jigsaw -s -a
+uvx radon mi src/se_explore_jigsaw -s
+```
+Required. Update GitHub Actions and
+pin all action references to specific vx.y.z SHAs.
+Then audit the resulting GitHub configuration
+for security findings.
+Informational/ignored and some suppressed are fine.
+
+```shell
+uvx gha-tools@latest autoupdate --pin=all -s specific --write .github/workflows
+uvx zizmor@latest .github/
+```
+
+Always last. Get situated for release.
+If Mac/linux, use `bash sit.sh`.
+
+```shell
+./sit.ps1
+uvx cffconvert --validate
+uvx --with packaging validate-pyproject pyproject.toml
+uvx se-manifest-schema validate-manifest --strict
+```
+
+```shell
 # Check release metadata.
 uv run se-mapping-assurance check-version
 
@@ -119,7 +134,7 @@ uv run python -m twine check @artifacts
 uv run python -c "from pathlib import Path; from zipfile import ZipFile; wheels = list(Path('dist').glob('*.whl')); assert len(wheels) == 1, 'Expected exactly one wheel'; names = ZipFile(wheels[0]).namelist(); assert 'se_mapping_assurance/assurance-mapping-schema.toml' in names, 'Packaged schema missing'; print('Wheel schema verified')"
 ```
 
-### Task 4. Commit, push, tag
+### Task 3. Commit, push, tag
 
 ```shell
 git add -A
@@ -137,8 +152,8 @@ git push origin vX.Y.Z
 ## Only As Needed (delete a tag)
 
 ```shell
-git tag -d vX.Z.Y
-git push origin :refs/tags/vX.Z.Y
+git tag -d vX.Y.Z
+git push origin :refs/tags/vX.Y.Z
 ```
 
 ## Links

@@ -1,12 +1,30 @@
 # ============================================================
-# zensical.toml (ALL-PY-SRC-REPOS)
+# zensical.toml (ALL-PY-REPOS)
 # ============================================================
-# Updated: 2026-08-26
+# Updated: 2026-12-06
 #
-# REQ: Python src/ repositories SHOULD provide documentation configuration.
-# NEED: plugins.mkdocstrings for src/ api generation.
-# pyproject.toml docs needs zensical and mkdocstrings[python].
-# WHY: Centralizes project documentation configuration.
+# WHAT: Zensical builds the Markdown files in docs/ into a website in site/.
+#
+# WHY: Professional work must be communicated, not just completed.
+#      A project website explains the purpose, methods, and results
+#      so others can evaluate, reproduce, and reuse the work.
+#
+# REQ: pyproject.toml docs dependency group includes zensical
+#      and mkdocstrings[python] (for the API page).
+#
+# OBS: The menu is built from the files and folders in docs/.
+# OBS: Zensical's standard Markdown extensions are on:
+#      !!! notes, ??? collapsible notes, <details markdown>,
+#      mermaid diagrams, task lists, tabs, and code highlighting.
+# OBS: docs/api.md is generated from docstrings in src/.
+# OBS: The docs workflow publishes site/ to GitHub Pages.
+#
+# HOW: Build to check for errors, or preview in a browser
+#      (refreshes as files change; Ctrl+C stops):
+#
+#   uv run --group docs zensical build
+#   uv run --group docs zensical serve --open
+# ============================================================
 
 [project]
 site_name = "Docs" # CUSTOM: Set the name that appears in the browser tab.
@@ -60,6 +78,7 @@ features = [
     "toc.integrate", # WHY: Integrate table of contents into navigation.
     "navigation.top", # WHY: Add a back-to-top button.
 ]
+language = "en"
 
 # ------------------------------------------------------------
 # Navigation
