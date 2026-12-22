@@ -83,11 +83,12 @@ uvx pup-clean@latest
 uvx pup-clean@latest --delete
 npx markdownlint-cli2 --fix
 
-# check complexity; no output is good
-uvx radon cc src/se_explore_jigsaw -s -a -n C
-uvx radon cc src/se_explore_jigsaw -s -a
-uvx radon mi src/se_explore_jigsaw -s
+# check complexity; no output is good C or below is good
+uvx radon cc src -s -a -n C
+uvx radon cc src -s -a
+uvx radon mi src -s
 ```
+
 Required. Update GitHub Actions and
 pin all action references to specific vx.y.z SHAs.
 Then audit the resulting GitHub configuration
